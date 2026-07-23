@@ -158,6 +158,12 @@
       <h3>Integración HuliHealth</h3>
       <div id="config-huli"></div>
     </div>
+
+    <div class="card">
+      <h3>Datos del prototipo</h3>
+      <p class="item-sub">Las citas, notas y ajustes que agregues se guardan en este navegador. Usa este botón para volver a los datos de ejemplo originales.</p>
+      <button class="btn" id="btn-reset-data">Restablecer datos de ejemplo</button>
+    </div>
   </section>
 
   <!-- ASISTENTE -->
@@ -187,6 +193,40 @@
   </section>
 
 </main>
+
+<div class="modal-overlay" id="appt-modal-overlay">
+  <div class="modal card">
+    <h3>Nueva cita</h3>
+    <form id="appt-form">
+      <label class="form-field">
+        <span>Paciente</span>
+        <input type="text" id="appt-patient" placeholder="Nombre del paciente" required>
+      </label>
+      <label class="form-field">
+        <span>Día</span>
+        <select id="appt-day">
+          <option>Lunes</option>
+          <option>Martes</option>
+          <option>Miércoles</option>
+          <option>Jueves</option>
+          <option>Viernes</option>
+        </select>
+      </label>
+      <label class="form-field">
+        <span>Hora</span>
+        <input type="text" id="appt-time" placeholder="3:00 pm" required>
+      </label>
+      <label class="form-field">
+        <span>Tipo de consulta</span>
+        <input type="text" id="appt-type" placeholder="Control de acné" required>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="appt-cancel">Cancelar</button>
+        <button type="submit" class="btn primary">Guardar cita</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>

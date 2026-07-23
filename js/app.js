@@ -1,6 +1,7 @@
 // View rendering + interaction logic for the dashboard prototype.
 
 const CHANNEL_ICON = { whatsapp: "🟢", instagram: "📷", web: "🌐" };
+const WEEK_DATES = { Lunes: "21 jul", Martes: "22 jul", Miércoles: "23 jul", Jueves: "24 jul", Viernes: "25 jul" };
 
 let state = {
   selectedConversationPatientId: null,
@@ -12,6 +13,54 @@ let state = {
 function patientById(id) {
   return MOCK.patients.find(p => p.id === id);
 }
+
+// ---------- Persistence (localStorage) ----------
+// Everything the user adds or toggles in this prototype is saved locally
+// so a reload doesn't lose it. "Restablecer datos de ejemplo" clears it.
+
+const STORAGE_KEY = "dermato-dashboard-state-v1";
+
+function loadPersisted() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function persist(patch) {
+  const next = { ...loadPersisted(), ...patch };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+}
+
+function applyPersistedState() {
+  const saved = loadPersisted();
+
+  if (typeof saved.assistantActive === "boolean") {
+    state.assistantActive = saved.assistantActive;
+  }
+  if (Array.isArray(saved.templateActive)) {
+    saved.templateActive.forEach((active, i) => {
+      if (MOCK.templates[i]) MOCK.templates[i].active = active;
+    });
+  }
+  if (Array.isArray(saved.channelConnected)) {
+    saved.channelConnected.forEach((connected, i) => {
+      if (MOCK.channels[i]) MOCK.channels[i].connected = connected;
+    });
+  }
+  if (Array.isArray(saved.extraAppointments)) {
+    MOCK.appointments.push(...saved.extraAppointments);
+  }
+  if (saved.followupNotes) {
+    Object.entries(saved.followupNotes).forEach(([patientId, notes]) => {
+      const f = MOCK.followups.find(x => x.patientId === patientId);
+      if (f) f.notes.push(...notes);
+    });
+  }
+}
+
+applyPersistedState();
 
 // ---------- Navigation ----------
 
@@ -136,8 +185,47 @@ function renderCalendar() {
   document.getElementById("week-range").textContent = "Semana del 21 al 25 de julio, 2026";
 }
 
-document.getElementById("btn-new-appt").addEventListener("click", () => {
-  alert("Prototipo: aquí se abriría el formulario para crear una nueva cita.");
+const apptModal = document.getElementById("appt-modal-overlay");
+const apptForm = document.getElementById("appt-form");
+
+function openApptModal() {
+  apptForm.reset();
+  apptModal.classList.add("show");
+  document.getElementById("appt-patient").focus();
+}
+
+function closeApptModal() {
+  apptModal.classList.remove("show");
+}
+
+document.getElementById("btn-new-appt").addEventListener("click", openApptModal);
+document.getElementById("appt-cancel").addEventListener("click", closeApptModal);
+apptModal.addEventListener("click", (e) => {
+  if (e.target === apptModal) closeApptModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && apptModal.classList.contains("show")) closeApptModal();
+});
+
+apptForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const day = document.getElementById("appt-day").value;
+  const appt = {
+    day,
+    date: WEEK_DATES[day],
+    time: document.getElementById("appt-time").value.trim(),
+    patient: document.getElementById("appt-patient").value.trim(),
+    type: document.getElementById("appt-type").value.trim(),
+  };
+  MOCK.appointments.push(appt);
+
+  const saved = loadPersisted();
+  const extraAppointments = [...(saved.extraAppointments || []), appt];
+  persist({ extraAppointments });
+
+  closeApptModal();
+  renderCalendar();
+  renderDashboard();
 });
 
 // ---------- Seguimiento ----------
@@ -189,7 +277,27 @@ function renderFollowupDetail() {
         </li>
       `).join("")}
     </ul>
+    <div class="add-note">
+      <textarea id="new-note-text" placeholder="Agregar nota de seguimiento..."></textarea>
+      <button class="btn primary" id="btn-add-note">Agregar nota</button>
+    </div>
   `;
+
+  document.getElementById("btn-add-note").addEventListener("click", () => {
+    const textarea = document.getElementById("new-note-text");
+    const text = textarea.value.trim();
+    if (!text) return;
+
+    const note = { date: new Date().toISOString().slice(0, 10), note: text };
+    f.notes.push(note);
+
+    const saved = loadPersisted();
+    const followupNotes = saved.followupNotes || {};
+    followupNotes[f.patientId] = [...(followupNotes[f.patientId] || []), note];
+    persist({ followupNotes });
+
+    renderFollowupDetail();
+  });
 }
 
 // ---------- Pacientes ----------
@@ -284,7 +392,28 @@ function renderConfig() {
       <li><div><div class="item-title">Datos sincronizados</div><div class="item-sub">${MOCK.huli.scope.join(", ")}</div></div></li>
     </ul>
   `;
+
+  document.querySelectorAll('#config-templates input[data-template]').forEach(input => {
+    input.addEventListener("change", () => {
+      const i = Number(input.dataset.template);
+      MOCK.templates[i].active = input.checked;
+      persist({ templateActive: MOCK.templates.map(t => t.active) });
+    });
+  });
+
+  document.querySelectorAll('#config-channels input[data-channel]').forEach(input => {
+    input.addEventListener("change", () => {
+      const i = Number(input.dataset.channel);
+      MOCK.channels[i].connected = input.checked;
+      persist({ channelConnected: MOCK.channels.map(c => c.connected) });
+    });
+  });
 }
+
+document.getElementById("btn-reset-data").addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+});
 
 // ---------- Asistente ----------
 
@@ -315,6 +444,7 @@ function renderAssistant() {
 
 document.getElementById("btn-toggle-assistant").addEventListener("click", () => {
   state.assistantActive = !state.assistantActive;
+  persist({ assistantActive: state.assistantActive });
   renderAssistant();
 });
 

@@ -5,7 +5,7 @@ Issue Id,Issue Type,Summary,Parent Id,Story Points,Sprint,Due Date,Labels,Descri
 4,Epic,Conocimiento del negocio y proyecto CSL DAPP,,,,2027-01-09,negocio,"Entender CSL Plasma, el alcance del proyecto CSL DAPP, stakeholders y forma de trabajo."
 5,Epic,Entorno técnico,,,,2027-01-12,tecnico,"Preparar el ambiente local y obtener acceso a repositorios, ambientes y documentación técnica."
 6,Epic,Integración al equipo y primer entregable,,,,2027-01-15,entrega,Participar en las ceremonias del equipo CSL y completar una primera tarea real.
-10,Story,Configurar el proyecto FQB Onboarding en Jira,1,2,FO Sprint 1,2026-12-17,gestion,"Crear épicas, importar el backlog, crear los 4 sprints y definir columnas del tablero (Por hacer / En curso / Bloqueado / Hecho).
+10,Story,Configurar el proyecto CSL Onboarding en Jira,1,2,FO Sprint 1,2026-12-17,gestion,"Crear épicas, importar el backlog, crear los 4 sprints y definir columnas del tablero (Por hacer / En curso / Bloqueado / Hecho).
 
 Criterios de aceptación:
 - Backlog importado

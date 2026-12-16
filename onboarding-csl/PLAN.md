@@ -1,6 +1,6 @@
 # Onboarding CSL Plasma — Proyecto Scrum en Jira (1 mes)
 
-**Proyecto:** FQB Onboarding · **Periodo:** 16 dic 2026 – 15 ene 2027 · **Sprints:** 4 · **Capacidad de referencia:** ~15 pts por sprint normal
+**Proyecto:** CSL Onboarding (clave CSL) en fquirosb.atlassian.net · **Periodo:** 16 dic 2026 – 15 ene 2027 · **Sprints:** 4 · **Capacidad de referencia:** ~15 pts por sprint normal
 
 ## Objetivo
 Estar 100 % operativo en el proyecto CSL DAPP al 15 de enero: con accesos activos, formación obligatoria completa, el proyecto entendido, el ambiente local funcionando y un primer entregable hecho.

@@ -1,0 +1,50 @@
+Issue Id,Issue Type,Summary,Parent Id,Story Points,Sprint,Due Date,Labels,Description
+1,Epic,Gestión del onboarding (Scrum),,,,2027-01-15,gestion,"Montar y operar el onboarding como un proyecto Scrum: backlog, sprints semanales, dailies, reviews y retros."
+2,Epic,Accesos y credenciales CSL,,,,2027-01-02,accesos bloqueado-cliente,"Obtener y validar todos los accesos de CSL Plasma: correo, Teams, portal de self training y herramientas del proyecto."
+3,Epic,Self training y cumplimiento CSL,,,,2027-01-09,formacion,Completar los cursos obligatorios y recursos de autoaprendizaje asignados por CSL.
+4,Epic,Conocimiento del negocio y proyecto CSL DAPP,,,,2027-01-09,negocio,"Entender CSL Plasma, el alcance del proyecto CSL DAPP, stakeholders y forma de trabajo."
+5,Epic,Entorno técnico,,,,2027-01-12,tecnico,"Preparar el ambiente local y obtener acceso a repositorios, ambientes y documentación técnica."
+6,Epic,Integración al equipo y primer entregable,,,,2027-01-15,entrega,Participar en las ceremonias del equipo CSL y completar una primera tarea real.
+10,Story,Configurar el proyecto FQB Onboarding en Jira,1,2,FO Sprint 1,2026-12-17,gestion,"Crear épicas, importar el backlog, crear los 4 sprints y definir columnas del tablero (Por hacer / En curso / Bloqueado / Hecho).
+
+Criterios de aceptación:
+- Backlog importado
+- 4 sprints creados con fechas
+- Columna Bloqueado en el tablero"
+11,Task,Definir Definition of Done del onboarding,1,1,FO Sprint 1,2026-12-17,gestion,"Una tarea está Hecha cuando: está completada, hay evidencia (captura, certificado o nota) y las horas están en Tempo."
+12,Task,Daily personal de 10 min (qué hice / qué haré / bloqueos),1,1,FO Sprint 1,2026-12-22,gestion recurrente,Actualizar el tablero cada día y anotar bloqueos en la tarea correspondiente. Repetir en cada sprint.
+13,Task,Sprint Review + Retro Sprint 1,1,1,FO Sprint 1,2026-12-22,gestion ceremonia,"Revisar qué se completó, qué se bloqueó y qué mejorar. Planificar Sprint 2."
+14,Task,Sprint Review + Retro Sprint 2,1,1,FO Sprint 2,2027-01-04,gestion ceremonia,"Revisión de cierre de año, ajustar plan según accesos recibidos."
+15,Task,Sprint Review + Retro Sprint 3,1,1,FO Sprint 3,2027-01-08,gestion ceremonia,Revisar avance de formación y conocimiento del proyecto.
+16,Task,Review final y retrospectiva del onboarding,1,2,FO Sprint 4,2027-01-15,gestion ceremonia,"Presentar a tu líder (Arkkosoft) el resultado del onboarding: qué se logró, métricas (velocity, bloqueos) y lecciones."
+20,Story,Seguimiento de solicitud de credenciales con Arkkosoft/CSL,2,1,FO Sprint 1,2026-12-18,accesos,"Confirmar con el contacto de Arkkosoft el estado de la solicitud de credenciales CSL, fecha estimada y a quién escalar.
+
+Criterios: contacto, fecha estimada y canal de escalamiento documentados."
+21,Story,Activar correo corporativo CSL,2,2,FO Sprint 2,2026-12-23,accesos bloqueado-cliente,"Recibir credenciales, primer login, cambio de contraseña, configurar MFA y firma.
+
+Criterios: envío y recepción de correo de prueba."
+22,Story,Activar Microsoft Teams CSL,2,1,FO Sprint 2,2026-12-23,accesos bloqueado-cliente,"Login, unirse a los canales del equipo del proyecto, configurar estado y notificaciones."
+23,Story,Acceso al portal de self training CSL,2,1,FO Sprint 2,2026-12-30,accesos bloqueado-cliente,"Ingresar al portal de formación, revisar cursos asignados y fechas límite. Pasar la lista al backlog (épica 3)."
+24,Task,"Inventario de accesos pendientes (VPN, Jira/ADO de CSL, repos, ambientes)",2,1,FO Sprint 2,2026-12-30,accesos,Preguntar al equipo CSL qué otras herramientas se necesitan y crear una tarea por cada acceso faltante.
+25,Task,Escalar accesos que no lleguen a tiempo,2,1,FO Sprint 3,2027-01-06,accesos,"Si algún acceso no llegó al inicio del Sprint 3, escalarlo formalmente con Arkkosoft."
+30,Story,Planificar cursos obligatorios asignados,3,1,FO Sprint 2,2026-12-30,formacion bloqueado-cliente,"Con la lista del portal, crear una subtarea por curso, ordenarla por fecha límite y estimar duración."
+31,Story,"Completar cursos de cumplimiento (código de conducta, privacidad, seguridad de la información)",3,5,FO Sprint 3,2027-01-08,formacion,"Ajustar a los cursos reales que asigne CSL.
+
+Criterios: certificados descargados y guardados."
+32,Story,"Completar formación de calidad/regulatoria asignada (p. ej. GxP, si aplica)",3,3,FO Sprint 3,2027-01-08,formacion,CSL Plasma es de la industria farmacéutica; es habitual tener formación de calidad y regulatoria. Confirmar en el portal.
+33,Story,Completar formación técnica o de herramientas asignada,3,3,FO Sprint 4,2027-01-13,formacion,Cursos técnicos o de herramientas que asigne CSL al rol.
+40,Story,Investigar CSL Plasma con información pública,4,2,FO Sprint 1,2026-12-19,negocio,"Qué hace CSL Plasma, sus centros de donación, procesos principales y términos clave. Crear glosario personal.
+
+Criterios: resumen de 1 página y glosario inicial."
+41,Story,Entender el proyecto CSL DAPP con lo que tenga Arkkosoft,4,2,FO Sprint 1,2026-12-22,negocio,"Pedir a Arkkosoft el SOW o la presentación del proyecto: objetivo, alcance, equipo, fechas y tu rol.
+
+Criterios: lista de preguntas abiertas para el equipo CSL."
+42,Story,Mapa de stakeholders y equipo,4,1,FO Sprint 3,2027-01-07,negocio,"Quién es quién: líder del proyecto, PO, devs, QA, contactos de Arkkosoft. Rol y canal de contacto de cada uno."
+43,Story,Reuniones 1:1 de presentación con personas clave,4,2,FO Sprint 3,2027-01-09,negocio,Agendar 2 o 3 reuniones cortas de presentación por Teams.
+50,Story,Preparar el equipo de trabajo local,5,2,FO Sprint 1,2026-12-19,tecnico,"Actualizar el sistema operativo, el navegador, gestor de contraseñas, herramientas de desarrollo base y Teams/Outlook de escritorio."
+51,Story,Repasar el stack probable del proyecto,5,3,FO Sprint 1,2026-12-22,tecnico,"Según lo que diga Arkkosoft del proyecto DAPP, repasar tecnologías clave. Ajustar cuando se confirme el stack."
+52,Story,Acceso a repositorios y documentación técnica,5,2,FO Sprint 3,2027-01-07,tecnico bloqueado-cliente,"Clonar repositorios, leer README y arquitectura, y documentar dudas."
+53,Story,Levantar el proyecto en ambiente local,5,3,FO Sprint 4,2027-01-12,tecnico,Compilar y ejecutar localmente siguiendo la guía del equipo. Documentar los pasos que faltaban.
+60,Story,Participar en ceremonias del equipo CSL,6,1,FO Sprint 4,2027-01-15,entrega,"Daily, planning y refinement del equipo real. Tomar notas de su forma de trabajo."
+61,Story,Completar la primera tarea asignada por el equipo,6,5,FO Sprint 4,2027-01-15,entrega,"Una tarea pequeña (bug, documentación o mejora). Seguir el flujo completo hasta revisión o merge."
+62,Task,Documento de aprendizajes del onboarding,6,1,FO Sprint 4,2027-01-15,entrega,"Guía para el siguiente que entre: accesos, contactos, trampas comunes y tiempos reales."
